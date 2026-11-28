@@ -1,0 +1,9 @@
+# Sổ thật của chủ sổ: dữ liệu cá nhân của đối tác, không đưa vào git
+so-chung-cu-p2p.csv
+chung-cu/
+thung-rac/
+
+# Cục bộ, tạm
+.claude/
+.DS_Store
+__pycache__/
