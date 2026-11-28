@@ -2,7 +2,6 @@
 """Vẽ nền "trung tâm TP.HCM về đêm" theo nét bút chì màu của The Actionary (design/build_lake.py) và nhúng vào
 so-chung-cu-p2p.html (giữa các dấu BG:START / BG:END). Chạy lại được nhiều lần:
     python3 design/build_night.py
-Sinh thêm design/night-preview.svg (tranh liền để xem nhanh, trang không dùng).
 
 Bố cục 1600×900, nhìn từ bờ Thủ Thiêm sang Quận 1: trời tím đêm có trăng, sao; dãy nhà xa; Bitexco (búp sen,
 sân đỗ trực thăng), Landmark 81 (bó ống tre), Vietcombank, Saigon Centre…; cầu Ba Son (trụ nghiêng, dây văng);
@@ -463,8 +462,4 @@ assert s.count('</style>') == 1 and s.count('<body>\n') == 1
 s = s.replace('</style>', CSS + '</style>', 1)
 s = s.replace('<body>\n', '<body>\n' + HTMLB, 1)
 open(HTML, 'w', encoding='utf-8').write(s)
-# Tranh liền để xem nhanh
-whole = ''.join(ART[k][1] for k in ('sky',)) + ''.join(b for n, l, bx, b in sprites if l == 'sky') + ART['city'][1] + ''.join(b for n, l, bx, b in sprites if l == 'city' and not n.startswith('glint')) + ART['front'][1] + ''.join(b for n, l, bx, b in sprites if l == 'front')
-open(os.path.join(ROOT, 'design', 'night-preview.svg'), 'w').write(
-    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{DEFS}</defs>{whole}</svg>')
 print('art bytes', len(json.dumps(ART, ensure_ascii=False)), 'css', len(CSS))
